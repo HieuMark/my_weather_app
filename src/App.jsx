@@ -7,7 +7,7 @@ function App() {
   const [weather, setWeather] = useState(null);
   const [error, setError] = useState("");
 
-  const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
+  //const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
 
   const fetchWeather = async () => {
     if (!city) {
@@ -18,14 +18,20 @@ function App() {
     try {
       setError("");
       const response = await fetch(
-        `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${city}`
+        `/api/weather?city=${city}`
       );
+
+      console.log(response);
+      console.log(response.text);
 
       if (!response.ok) {
         throw new Error("City not found");
       }
+      console.log("passed")
 
       const data = await response.json();
+      console.log(data);
+
       setWeather(data);
     } catch (err) {
       setWeather(null);
